@@ -3,6 +3,8 @@
 Proyecto final – Herramientas de Desarrollo (UTP, sección 45330).
 Propuesta de implementación de un sistema de control de versiones con GitHub para MediSync S.A.C., con CI/CD en GitHub Actions.
 
+Manual de usuario de GitHub: [docs/MANUAL_USUARIO_GITHUB.md](docs/MANUAL_USUARIO_GITHUB.md)
+
 ## Estructura
 - `src/` – módulo de triaje (promedio de presión sistólica)
 - `test/` – pruebas automatizadas
@@ -29,3 +31,5 @@ java -cp out Main
 
 ## Integrantes
 Garcia Alvarez Diego Antonio · Nolasco Rodriguez Jesua Emanuel · Pagan Garcia Karla Nataniel · Vicuña Vega Carlos Eduardo
+
+
