@@ -1,0 +1,41 @@
+name: CD - Despliegue a Produccion
+
+on:
+  push:
+    tags: [ "v*.*.*" ]
+
+permissions:
+  contents: write
+
+jobs:
+  deploy-prod:
+    name: Publicar version estable en Produccion
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Compilar y probar
+        run: |
+          mkdir -p out out-test
+          javac -d out src/*.java
+          javac -cp out -d out-test test/*.java
+          java -ea -cp out:out-test TriajeTest
+
+      - name: Empaquetar aplicacion (.jar)
+        run: |
+          mkdir -p dist
+          jar cfe dist/medisync-triaje-${{ github.ref_name }}.jar Main -C out .
+
+      - name: Publicar release en GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/medisync-triaje-${{ github.ref_name }}.jar
+          generate_release_notes: true

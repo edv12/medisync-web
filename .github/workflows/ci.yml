@@ -1,0 +1,35 @@
+name: CI - Integracion Continua
+
+on:
+  push:
+    branches: [ "develop", "feature/**", "bugfix/**" ]
+  pull_request:
+    branches: [ "develop", "qa", "main" ]
+
+jobs:
+  build-test:
+    name: Compilar y probar (JDK ${{ matrix.java }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java: [ "17", "21" ]
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar JDK ${{ matrix.java }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - name: Compilar codigo fuente
+        run: |
+          mkdir -p out out-test
+          javac -d out src/*.java
+
+      - name: Compilar pruebas
+        run: javac -cp out -d out-test test/*.java
+
+      - name: Ejecutar pruebas
+        run: java -ea -cp out:out-test TriajeTest

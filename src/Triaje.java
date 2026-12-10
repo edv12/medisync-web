@@ -8,7 +8,7 @@ public class Triaje {
         return lectura >= PRESION_MIN && lectura <= PRESION_MAX;
     }
 
-    public static int promedio(int a, int b, int c) {
-        return (a + b + c) / 3;
+    public static double promedio(int a, int b, int c) {
+        return (a + b + c) / 3.0;
     }
 }

@@ -7,7 +7,7 @@ public class Main {
         int p2 = leerLectura(sc, 2);
         int p3 = leerLectura(sc, 3);
 
-        int promedio = Triaje.promedio(p1, p2, p3);
+        double promedio = Triaje.promedio(p1, p2, p3);
         System.out.println("Presion sistolica promedio: " + promedio + " mmHg");
     }
 
